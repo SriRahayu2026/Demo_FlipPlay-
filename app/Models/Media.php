@@ -8,15 +8,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Media extends Model
 {
     protected $fillable = [
-    'title',
-    'type',
-    'genre',
-    'year',
-    'duration',
-    'episodes',
-    'description',
-    'poster',
-];
+        'title',
+        'type',
+        'genre',
+        'year',
+        'duration',
+        'episodes',
+        'description',
+        'poster',
+    ];
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);

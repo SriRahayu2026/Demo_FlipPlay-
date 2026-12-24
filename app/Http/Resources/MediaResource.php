@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+
 class MediaResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -18,7 +19,15 @@ class MediaResource extends JsonResource
             'duration' => $this->duration,
             'episodes' => $this->episodes,
             'description' => $this->description,
+
+            // Path penyimpanan poster
             'poster' => $this->poster,
+
+            // URL publik untuk menampilkan poster
+            'poster_url' => $this->poster
+                ? asset('storage/' . $this->poster)
+                : null,
+
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'users' => UserResource::collection($this->whenLoaded('users')),

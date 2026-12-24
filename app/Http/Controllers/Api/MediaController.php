@@ -9,6 +9,7 @@ use App\Http\Resources\MediaResource;
 use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -32,7 +33,14 @@ class MediaController extends Controller
      */
     public function store(StoreMediaRequest $request): MediaResource
     {
-        $media = Media::create($request->validated());
+        $validated = $request->validated();
+
+        // Simpan poster ke storage/app/public/media
+        if ($request->hasFile('poster')) {
+            $validated['poster'] = $request->file('poster')->store('media', 'public');
+        }
+
+        $media = Media::create($validated);
 
         return new MediaResource($media);
     }
@@ -56,7 +64,22 @@ class MediaController extends Controller
     ): MediaResource {
         $media = Media::findOrFail($id);
 
-        $media->update($request->validated());
+        $validated = $request->validated();
+
+        // Jika ada poster baru, hapus poster lama dari folder media
+        if ($request->hasFile('poster')) {
+            if (
+                $media->poster &&
+                str_starts_with($media->poster, 'media/')
+            ) {
+                Storage::disk('public')->delete($media->poster);
+            }
+
+            // Simpan poster baru
+            $validated['poster'] = $request->file('poster')->store('media', 'public');
+        }
+
+        $media->update($validated);
 
         return new MediaResource($media);
     }

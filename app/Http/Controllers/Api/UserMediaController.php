@@ -17,6 +17,13 @@ class UserMediaController extends Controller
      */
     public function index(User $user): AnonymousResourceCollection
     {
+        // Pastikan pengguna hanya mengakses koleksinya sendiri.
+        abort_unless(
+            (int) auth('api')->id() === $user->id,
+            403,
+            'Anda tidak memiliki akses ke koleksi pengguna lain.'
+        );
+
         $media = $user->media()->with('users')->get();
 
         return MediaResource::collection($media);
@@ -27,6 +34,13 @@ class UserMediaController extends Controller
      */
     public function store(Request $request, User $user): JsonResponse
     {
+        // Pastikan pengguna hanya menambahkan media ke koleksinya sendiri.
+        abort_unless(
+            (int) auth('api')->id() === $user->id,
+            403,
+            'Anda tidak memiliki akses ke koleksi pengguna lain.'
+        );
+
         $validated = $request->validate([
             'media_id' => 'required|exists:media,id',
         ]);
@@ -49,6 +63,13 @@ class UserMediaController extends Controller
      */
     public function destroy(User $user, Media $media): JsonResponse
     {
+        // Pastikan pengguna hanya menghapus media dari koleksinya sendiri.
+        abort_unless(
+            (int) auth('api')->id() === $user->id,
+            403,
+            'Anda tidak memiliki akses ke koleksi pengguna lain.'
+        );
+
         $detached = $user->media()->detach($media->id);
 
         if ($detached === 0) {

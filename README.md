@@ -1,66 +1,169 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay Studio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+FlipPlay adalah aplikasi katalog media berbasis web yang dikembangkan menggunakan Laravel. Aplikasi ini menyediakan fitur untuk melihat katalog media serta mengelola data media berdasarkan hak akses pengguna.
 
-## About Laravel
+## Teknologi yang Digunakan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel
+- PHP
+- MySQL
+- Blade Template
+- JavaScript
+- Vite
+- JWT Authentication
+- Postman
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Aplikasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### User
+- Register dan login.
+- Melihat katalog media.
+- Melihat informasi media.
+- Logout.
 
-## Learning Laravel
+### Creator
+- Login dan logout.
+- Mengakses Creator Studio.
+- Menambahkan media.
+- Melihat daftar media.
+- Mengubah data media.
+- Menghapus media.
+- Mengunggah poster media.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Hak Akses
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Fitur | User | Creator |
+|---|---|---|
+| Melihat katalog media | Ya | Ya |
+| Mengakses Creator Studio | Tidak | Ya |
+| Menambah media | Tidak | Ya |
+| Mengubah media | Tidak | Ya |
+| Menghapus media | Tidak | Ya |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi Project
 
-## Laravel Sponsors
+### 1. Install Dependency Backend
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer install
+```
 
-### Premium Partners
+### 2. Install Dependency Frontend
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+npm install
+```
 
-## Contributing
+### 3. Konfigurasi Environment
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Salin file `.env.example` menjadi `.env` jika belum tersedia.
 
-## Code of Conduct
+```bash
+copy .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Sesuaikan konfigurasi database pada file `.env`.
 
-## Security Vulnerabilities
+### 4. Generate Application Key
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+### 5. Generate JWT Secret
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan jwt:secret
+```
+
+### 6. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+### 7. Hubungkan Storage
+
+```bash
+php artisan storage:link
+```
+
+### 8. Jalankan Frontend
+
+```bash
+npm run dev
+```
+
+### 9. Jalankan Backend
+
+Buka terminal baru, kemudian jalankan:
+
+```bash
+php artisan serve
+```
+
+### 10. Akses Aplikasi
+
+http://127.0.0.1:8000
+
+## Dokumentasi API
+
+Base URL:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+### 1. Authentication
+
+| Method | Endpoint | Autentikasi | Role | Keterangan |
+|---|---|---|---|---|
+| POST | /auth/register | Tidak | Publik | Registrasi akun |
+| POST | /auth/login | Tidak | Publik | Login dan mendapatkan JWT |
+| POST | /auth/logout | Ya | User, Creator | Logout |
+| GET | /auth/me | Ya | User, Creator | Mendapatkan data akun |
+
+### 2. Media
+
+| Method | Endpoint | Autentikasi | Role | Keterangan |
+|---|---|---|---|---|
+| GET | /media | Tidak | Publik | Menampilkan daftar media |
+| GET | /media/{medium} | Tidak | Publik | Menampilkan detail media |
+| POST | /media | Ya | Creator | Menambahkan media |
+| PUT/PATCH | /media/{medium} | Ya | Creator | Mengubah media |
+| DELETE | /media/{medium} | Ya | Creator | Menghapus media |
+
+### 3. Koleksi Media Pengguna
+
+| Method | Endpoint | Autentikasi | Keterangan |
+|---|---|---|---|
+| GET | /users/{user}/media | Ya | Menampilkan koleksi pengguna |
+| POST | /users/{user}/media | Ya | Menambahkan koleksi pengguna |
+| DELETE | /users/{user}/media/{media} | Ya | Menghapus koleksi pengguna |
+
+### 4. JWT Authentication
+
+API menggunakan JWT (JSON Web Token).
+
+Setelah login berhasil, token dikirim melalui header:
+
+```text
+Authorization: Bearer {token}
+```
+
+### 5. HTTP Status Code
+
+| Status | Keterangan |
+|---|---|
+| 200 OK | Request berhasil |
+| 201 Created | Data berhasil dibuat |
+| 401 Unauthorized | Autentikasi tidak valid |
+| 403 Forbidden | Pengguna tidak memiliki izin |
+| 422 Unprocessable Content | Validasi data gagal |
+
+### 6. Upload Poster
+
+Upload poster media menggunakan FormData dengan format
+multipart/form-data.
+
+Poster dapat ditampilkan melalui URL file yang dikembalikan API.

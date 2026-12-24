@@ -21,7 +21,7 @@ class StoreMediaRequest extends FormRequest
             'duration' => 'nullable|integer|min:1',
             'episodes' => 'nullable|integer|min:1',
             'description' => 'nullable|string',
-            'poster' => 'nullable|string|max:255',
+            'poster' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:300',
         ];
     }
 }
